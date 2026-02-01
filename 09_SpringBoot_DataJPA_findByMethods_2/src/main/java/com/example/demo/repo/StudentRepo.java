@@ -1,0 +1,17 @@
+package com.example.demo.repo;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import com.example.demo.entity.Student;
+
+@Repository
+public interface StudentRepo extends JpaRepository<Student , Integer>{
+
+	public List<Student> findByGender(String gender);
+	public List<Student> findByRankGreaterThan(Integer rank);
+	public List<Student> findByRankLessThanEqual(Integer rank);
+	public List<Student> findByGenderAndRankGreaterThanEqual(String gender , Integer rank);
+	
+}
